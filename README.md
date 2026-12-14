@@ -1,131 +1,137 @@
-# ConcreteX
+# ConcreteSpec
 
-## AI-Based Concrete Strength Prediction System
+## AI-Based Concrete Strength Prediction
 
-**Developer: Dhruv Rathod**
+**Developer:** Dhruv Rathod  
+**Repository:** [github.com/dhruvrathod45/ConcreteSpec](https://github.com/dhruvrathod45/ConcreteSpec)
 
-ConcreteX is a machine-learning portfolio project for estimating the compressive strength of concrete mixtures. It uses ingredient quantities and curing age to support concrete quality analysis and materials research.
+ConcreteSpec is a machine-learning application that predicts concrete compressive strength using concrete ingredient quantities and curing age. It provides an accessible interface for exploring material mixtures and analysing likely strength outcomes.
+
+Concrete strength prediction supports materials analysis and preliminary quality assessment. It can help compare mix configurations and understand the relative influence of ingredients while complementing, rather than replacing, laboratory testing and engineering verification.
 
 ---
 
-## About the Project
+## Key Features
 
-Concrete compressive strength depends on cement, supplementary materials, water, aggregates, chemical admixtures, and curing age. ConcreteX applies regression models to learn relationships between these inputs and the measured strength in megapascals (MPa).
-
-The project includes model training and comparison, an interactive Streamlit application, and feature-importance visualization for the trained Random Forest model.
-
-## Problem Statement
-
-Concrete strength testing is important, but laboratory testing requires time and resources. A data-driven estimate can help researchers and construction professionals compare likely mix outcomes, identify influential ingredients, and support informed quality-analysis workflows. Predictions are estimates and do not replace required laboratory testing or engineering certification.
-
-## Features
-
-- Concrete compressive-strength prediction from mixture inputs and curing age.
-- Comparison of eight machine-learning regression algorithms.
-- Model evaluation using MAE, MSE, RMSE, R², and explained variance.
-- Concrete dataset loading and exploratory analysis.
-- Interactive Streamlit application.
-- Feature-importance visualization for supported tree-based models.
+- Predicts concrete compressive strength from eight input variables.
+- Compares and evaluates multiple regression algorithms.
+- Analyses the concrete mixture dataset.
+- Provides an interactive Streamlit prediction interface.
+- Displays feature-importance data for a supported tree-based model.
 
 ## Technology Stack
 
-| Category | Technology |
-|---|---|
-| Language | Python |
-| Data processing | Pandas, NumPy |
-| Machine learning | Scikit-learn |
-| Interactive application | Streamlit |
-| Visualization | Matplotlib, Seaborn |
-| Model serialization | Joblib |
-| Dataset format | XLS through xlrd/openpyxl |
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Streamlit
+- Joblib
+- Matplotlib
+- Seaborn
+- xlrd
+- openpyxl
 
 ## Machine Learning Workflow
 
-1. **Dataset loading:** Read `Concrete_Data.xls` with Pandas.
-2. **Data preprocessing:** Inspect and remove duplicate observations.
-3. **Exploratory data analysis:** Review distributions, correlations, and relationships in the notebook.
-4. **Model training:** Train eight regression algorithms on the prepared data.
-5. **Model comparison:** Compare performance on a held-out test set.
-6. **Model evaluation:** Use MAE, MSE, RMSE, R², and explained variance.
-7. **Strength prediction:** Serve the selected trained model through `app.py`.
+1. **Dataset loading**  
+   The project loads `Concrete_Data.xls` into a Pandas DataFrame.
+
+2. **Data preprocessing**  
+   Duplicate observations are identified and removed, and the input features are separated from the compressive-strength target.
+
+3. **Model training**  
+   The notebook trains and compares regression models, including linear, tree-based, ensemble, and support-vector approaches.
+
+4. **Model evaluation**  
+   Models are evaluated with regression metrics such as mean absolute error, mean squared error, root mean squared error, R-squared score, and explained variance.
+
+5. **Concrete strength prediction**  
+   The selected trained model is saved as `concrete_model.pkl` and loaded by the Streamlit application to generate strength predictions.
 
 ## Dataset
 
-The project uses the **Concrete Compressive Strength** dataset. The dataset contains 1,030 observations and 9 fields:
+The project uses the Concrete Compressive Strength dataset containing concrete mixture components, curing age, and measured compressive strength.
 
-| Field | Unit | Description |
-|---|---|---|
-| Cement | kg/m³ | Portland cement quantity |
-| Blast Furnace Slag | kg/m³ | Ground granulated blast-furnace slag |
-| Fly Ash | kg/m³ | Fly ash quantity |
-| Water | kg/m³ | Water quantity |
-| Superplasticizer | kg/m³ | Chemical admixture quantity |
-| Coarse Aggregate | kg/m³ | Coarse aggregate quantity |
-| Fine Aggregate | kg/m³ | Fine aggregate quantity |
-| Age | days | Curing age |
-| Concrete Compressive Strength | MPa | Target compressive strength |
+### Input Variables
 
-The dataset is attributed to I-Cheng Yeh and is available in the UCI Machine Learning Repository: [Concrete Compressive Strength](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength).
+| Variable | Unit |
+|---|---|
+| Cement | kg/m³ |
+| Blast Furnace Slag | kg/m³ |
+| Fly Ash | kg/m³ |
+| Water | kg/m³ |
+| Superplasticizer | kg/m³ |
+| Coarse Aggregate | kg/m³ |
+| Fine Aggregate | kg/m³ |
+| Age | Days |
+
+### Prediction Target
+
+- Concrete compressive strength in megapascals (MPa)
+
+The dataset is attributed to I-Cheng Yeh and is available from the [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/165/concrete+compressive+strength).
 
 ## Installation and Execution
 
-### Requirements
+### Prerequisites
 
 - Python 3.10 or later
 - Windows PowerShell
 
-From the project directory:
-
 ```powershell
+git clone https://github.com/dhruvrathod45/ConcreteSpec.git
+cd ConcreteSpec
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-### Run the Application
+After startup, Streamlit provides a local address, typically `http://localhost:8501`.
 
-```powershell
-streamlit run app.py
-```
-
-Open the local URL displayed by Streamlit, typically `http://localhost:8501`.
-
-### Run the Training Notebook
-
-Open `train_and_compare.ipynb` in VS Code or Jupyter and run the cells from a Jupyter kernel started in the project environment.
-
-```powershell
-python -m pip install jupyter
-python -m jupyter notebook
-```
+To work with the model-comparison notebook, open `train_and_compare.ipynb` in VS Code or Jupyter and run it with the project virtual environment as the selected kernel.
 
 ## Project Structure
 
 ```text
 ConcreteSpec/
-├── app.py                  # Streamlit prediction application
-├── train_and_compare.ipynb # Dataset analysis and model-comparison notebook
+├── app.py                  # Streamlit prediction interface
+├── train_and_compare.ipynb # Dataset analysis and model comparison
 ├── Concrete_Data.xls       # Concrete mixture dataset
-├── concrete_model.pkl      # Preserved trained model used by the application
+├── concrete_model.pkl      # Trained model used by the application
 ├── requirements.txt        # Python dependencies
 ├── README.md               # Project documentation
-├── LICENSE                 # Original MIT license notice
 └── .gitignore              # Ignored local and generated files
 ```
 
 ## Screenshots
 
-Screenshots can be added here after the application is deployed or launched locally:
+### Application Dashboard
 
 ```text
-![ConcreteX Application](screenshots/concretex-home.png)
-![ConcreteX Prediction Result](screenshots/concretex-prediction.png)
-![ConcreteX Feature Importance](screenshots/concretex-feature-importance.png)
+![ConcreteSpec application dashboard](screenshots/application-dashboard.png)
 ```
 
-## Author
+### Concrete Strength Prediction
 
-**Dhruv Rathod**
+```text
+![ConcreteSpec strength prediction](screenshots/concrete-strength-prediction.png)
+```
+
+### Model Performance
+
+```text
+![ConcreteSpec model performance](screenshots/model-performance.png)
+```
+
+Screenshot placeholders are provided for future project images. They do not currently link to stored screenshots.
+
+## Developer
+
+**Dhruv Rathod**  
+B.Tech Computer Science and Engineering — Artificial Intelligence & Machine Learning
 
 GitHub: [https://github.com/dhruvrathod45](https://github.com/dhruvrathod45)
+
+
