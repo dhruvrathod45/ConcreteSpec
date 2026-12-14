@@ -20,11 +20,15 @@ wheels/
 .installed.cfg
 *.egg
 
+# Streamlit
+.streamlit/secrets.toml
+
 # Virtual Environment
 venv/
 env/
 ENV/
 .venv
+.ipynb_checkpoints/
 
 # IDEs & Editors
 .vscode/
